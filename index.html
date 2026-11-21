@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Shrikanth Yadav">
+    <meta
+      name="description"
+      content="Academic homepage for Shrikanth Yadav, PhD student in Imaging Science at Washington University in St. Louis."
+    >
+    <title>Shrikanth Yadav</title>
+    <link rel="stylesheet" href="stylesheet.css?v=9">
+  </head>
+  <body>
+    <main class="page">
+      <section class="intro" aria-labelledby="site-title">
+        <div class="intro-copy">
+          <h1 id="site-title">Shrikanth Yadav</h1>
+          <p class="affiliation">PhD student in Imaging Science</p>
+          <nav class="links" aria-label="Professional links">
+            <a href="mailto:shrikanth_yadav@outlook.com">Email</a>
+            <span aria-hidden="true">/</span>
+            <a href="https://www.linkedin.com/in/shrikanth-yadav-305720b5/">LinkedIn</a>
+            <span aria-hidden="true">/</span>
+            <a href="https://github.com/shrikanth95">GitHub</a>
+            <span aria-hidden="true">/</span>
+            <a href="https://scholar.google.com/citations?user=EhNK5ykAAAAJ">Scholar</a>
+            <span aria-hidden="true">/</span>
+            <a href="https://www.mir.wustl.edu/employees/shrikanth-yadav/">Department</a>
+            <span aria-hidden="true">/</span>
+            <a href="https://jhalab.wustl.edu/">Lab</a>
+          </nav>
+        </div>
+        <div class="portrait" aria-label="Profile photo placeholder">
+          <span>SY</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="research-heading">
+        <h2 id="research-heading">Research Philosophy</h2>
+        <p>
+          Hi! Welcome to my webpage. I'd like you to come away understanding
+          what I actually do. Click a tab below to choose how much detail
+          you'd like in the explanation of my work.
+        </p>
+        <fieldset class="research-depth">
+          <legend>Choose an explanation</legend>
+          <input type="radio" name="research-depth" id="depth-overview" aria-controls="research-overview" checked>
+          <input type="radio" name="research-depth" id="depth-methods" aria-controls="research-methods">
+          <input type="radio" name="research-depth" id="depth-tomography" aria-controls="research-tomography">
+
+          <div class="depth-options">
+            <label for="depth-overview">Level One</label>
+            <label for="depth-methods">Level Two</label>
+            <label for="depth-tomography">Level Three</label>
+          </div>
+
+          <div class="research-views">
+            <div class="research-view" id="research-overview">
+              <p>
+                I am interested in understanding how we can achieve
+                real-world goals using measurements from sensors. We might
+                want to know how much of a substance is present in a region.
+                The sensor gives us a limited, noisy record of what happened,
+                and an algorithm has to turn that record into an estimate.
+                I study what we can reliably learn from those measurements
+                and develop methods to extract the information we need.
+                Those answers can also tell us how to design the next
+                generation of imaging systems.
+              </p>
+            </div>
+
+            <div class="research-view" id="research-methods">
+              <p>
+                My work starts with a measurement task and asks what the
+                sensor and the algorithm need to do to accomplish it.
+                I build models of how a physical signal becomes recorded
+                data, then use those models to estimate the quantity we care
+                about. This is an inverse problem. When only a few events
+                are detected, random variation can dominate the observations.
+                I develop statistical estimators for that setting and study
+                how errors in the model affect their results. I want to use
+                that understanding to make informed choices about data
+                collection, algorithm design, and computational cost.
+              </p>
+            </div>
+
+            <div class="research-view" id="research-tomography">
+              <p>
+                As a graduate student, I study inverse problems in
+                tomographic imaging, particularly when the signal-to-noise
+                ratio is too low for reliable conventional reconstruction.
+                In emission tomography, a useful task is estimating tracer
+                uptake in an organ or lesion. I work on estimating that
+                quantity directly from detected photons, using a physical
+                model of the scanner and a statistical model of detection.
+                A central question is how to account for unknown spatial
+                variation in uptake within the region. I also want to
+                explore how graph machine learning can represent relationships
+                between regions to inform estimation. My aim is to develop methods
+                whose behavior can be understood mathematically and tested
+                in controlled experiments.
+              </p>
+            </div>
+          </div>
+        </fieldset>
+      </section>
+
+      <section aria-labelledby="awards-heading">
+        <h2 id="awards-heading">Awards and Fellowships</h2>
+        <ul class="timeline compact">
+          <li>
+            <div>
+              <span class="row-main">
+                Oncologic Imaging Program Best Poster Award (Top Three)
+              </span>
+              <span class="award-detail">
+                Predictive Oncology / Computational Imaging track, OIP Annual
+                Symposium
+              </span>
+            </div>
+            <span class="row-meta">2026</span>
+          </li>
+          <li>
+            <span class="row-main">SNMMI Student Research Grant</span>
+            <span class="row-meta">2025</span>
+          </li>
+          <li>
+            <span class="row-main">Graduate Research Fellowship</span>
+            <span class="row-meta">2024</span>
+          </li>
+          <li>
+            <span class="row-main">
+              Indian Academy of Sciences Summer Research Fellowship
+            </span>
+            <span class="row-meta">2017</span>
+          </li>
+          <li>
+            <span class="row-main">ISRO/ASI Travel Grant</span>
+            <span class="row-meta">2016</span>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Selected Publications</h2>
+        <div class="publication-list">
+          <article class="publication" id="spie-2027">
+            <p class="paper-title">
+              A direct list-mode low-count quantitative SPECT method for
+              alpha-particle emitting radiopharmaceutical therapies
+            </p>
+            <p>SPIE Medical Imaging, 2027. Accepted for oral presentation.</p>
+          </article>
+
+          <article class="publication">
+            <p class="paper-title">
+              <a href="https://papers.miccai.org/miccai-2026/0902-Paper1486.html">
+                Robust automatic brain vessel segmentation in 3D CTA scans
+                using dynamic 4D-CTA data
+              </a>
+            </p>
+            <p>
+              A. M. Ceballos Arroyo*, <strong>Shrikanth M. Yadav*</strong>,
+              C.-H. Lin, J. Kim, G. S. Young, L. Qin, H. Jiang.
+              MICCAI, 2026. *Equal contribution.
+            </p>
+          </article>
+
+          <article class="publication">
+            <p class="paper-title">
+              <a href="https://papers.miccai.org/miccai-2024/831-Paper2366.html">
+                Vessel-aware aneurysm detection using multi-scale deformable 3D
+                attention
+              </a>
+            </p>
+            <p>
+              A. M. Ceballos-Arroyo, H. T. Nguyen, F. Zhu,
+              <strong>Shrikanth M. Yadav</strong>, J. Kim, L. Qin, G. Young,
+              H. Jiang. MICCAI, 2024.
+            </p>
+          </article>
+
+          <article class="publication">
+            <p class="paper-title">
+              <a href="https://doi.org/10.1038/s41598-025-33083-7">
+                Automated, anatomy-based, heuristic post-processing reduces
+                false positives and improves interpretability of deep learning
+                intracranial aneurysm detection models
+              </a>
+            </p>
+            <p>
+              J. Kim, A. Ceballos-Arroyo, C.-H. Lin, P. Liu, H. Jiang,
+              <strong>Shrikanth Yadav</strong>, Q. Wan, L. Qin, G. S. Young.
+              Scientific Reports, 2026 (online December 2025).
+            </p>
+          </article>
+
+          <article class="publication">
+            <p class="paper-title">
+              <a href="https://proceedings.mlr.press/v340/lin26a.html">
+                Scaling up fine-grained intracranial vessel annotations in
+                computed tomography angiography
+              </a>
+            </p>
+            <p>
+              C.-H. Lin, A. M. Ceballos Arroyo, J. Kim,
+              <strong>Shrikanth Yadav</strong>, H. Jiang, L. Qin, G. Young.
+              Machine Learning for Healthcare, 2026.
+            </p>
+          </article>
+
+          <article class="publication">
+            <p class="paper-title">
+              <a href="https://doi.org/10.1162/IMAG.a.952">
+                Venous arterial spin labeling MRI signal is associated with
+                oxygen supply-independent reduction in cerebral oxygen
+                extraction in typically aging older adults
+              </a>
+            </p>
+            <p>
+              J. A. Kufer, G. M. Gassner, N. S. Wheeler,
+              <strong>Shrikanth M. Yadav</strong>, R. Mittal, J. Jacoby,
+              S. F. Mellen, K. N. Maina, N. D. Mercaldo, D. H. Salat,
+              M. R. Juttukonda. Imaging Neuroscience, 2025.
+            </p>
+          </article>
+
+          <article class="publication">
+            <p class="paper-title">
+              <a href="https://doi.org/10.1177/0271678X241300394">
+                Cerebral microvascular physiology associated with white matter
+                lesion burden differs by level of vascular risk in typically
+                aging older adults
+              </a>
+            </p>
+            <p>
+              Gabriele M. Gassner, Nikou L. Damestani, Natalie S. Wheeler,
+              Jan A. Kufer, <strong>Shrikanth M. Yadav</strong>,
+              Sarah F. Mellen, Katherine N. Maina,
+              David H. Salat, Meher R. Juttukonda.
+              Journal of Cerebral Blood Flow &amp; Metabolism, 2025.
+            </p>
+          </article>
+
+          <article class="publication">
+            <p class="paper-title">
+              <a href="https://doi.org/10.1016/j.neuroimage.2023.120167">
+                Associations between age, sex, APOE genotype, and regional
+                vascular physiology in typically aging adults
+              </a>
+            </p>
+            <p>
+              Nikou Damestani, John Jacoby, <strong>Shrikanth Yadav</strong>,
+              Lovely AE, Michael A, Terpstra M, Eshghi M, Rashid B, Cruchaga C,
+              Salat DH, Juttukonda MR. NeuroImage, 2023.
+            </p>
+          </article>
+
+        </div>
+      </section>
+
+      <section aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <ul class="timeline">
+          <li>
+            <span class="row-main">Washington University in St. Louis</span>
+            <span class="row-meta">
+              PhD, Imaging Science,
+              <span class="nowrap">2024-present</span>
+            </span>
+          </li>
+          <li>
+            <span class="row-main">NC State University</span>
+            <span class="row-meta">
+              MS, Industrial and Systems Engineering; minor in Operations
+              Research, <span class="nowrap">2019-2021</span>
+            </span>
+          </li>
+          <li>
+            <span class="row-main">PES Institute of Technology</span>
+            <span class="row-meta">
+              BE, Electrical and Electronics Engineering,
+              <span class="nowrap">2014-2018</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

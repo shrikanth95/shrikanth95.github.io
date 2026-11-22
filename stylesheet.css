@@ -40,7 +40,7 @@ a:focus {
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 124px;
+  grid-template-columns: minmax(0, 1fr) 196px;
   gap: 34px;
   align-items: center;
   padding-bottom: 22px;
@@ -177,28 +177,12 @@ p {
 }
 
 .portrait {
-  display: grid;
-  place-items: center;
-  width: 124px;
-  aspect-ratio: 1;
+  display: block;
+  width: 100%;
+  height: auto;
   border: 1px solid var(--portrait-ring);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 28%, #ffffff 0 0.12rem, transparent 0.13rem),
-    linear-gradient(145deg, #f8fafc, var(--portrait-bg));
-  color: #435165;
-}
-
-.portrait span {
-  display: grid;
-  place-items: center;
-  width: 70px;
-  aspect-ratio: 1;
-  border: 1px solid #cfd6de;
-  border-radius: 50%;
-  background: #ffffff;
-  font-size: 26px;
-  font-weight: 700;
+  border-radius: 6px;
+  background: var(--portrait-bg);
 }
 
 .publication-list {
@@ -265,13 +249,8 @@ p {
 
   .portrait {
     order: -1;
-    width: 96px;
+    width: min(100%, 156px);
     margin: 0 auto;
-  }
-
-  .portrait span {
-    width: 54px;
-    font-size: 22px;
   }
 
   h1 {

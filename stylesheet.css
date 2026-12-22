@@ -55,6 +55,7 @@ a:focus {
 }
 
 .intro-copy {
+  container-type: inline-size;
   min-width: 0;
 }
 
@@ -174,6 +175,18 @@ p {
 
 .links span {
   color: var(--muted);
+}
+
+@container (max-width: 530px) {
+  .links {
+    gap: 3px 6px;
+  }
+
+  .links .link-break {
+    flex-basis: 100%;
+    height: 0;
+    overflow: hidden;
+  }
 }
 
 .portrait {

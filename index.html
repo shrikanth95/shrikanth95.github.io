@@ -10,6 +10,51 @@
     >
     <title>Shrikanth Yadav</title>
     <link rel="stylesheet" href="stylesheet.css?v=11">
+    <style>
+      .work {
+        display: grid;
+        grid-template-columns: 246px minmax(0, 1fr);
+        align-items: start;
+        gap: 26px;
+        padding-top: 22px;
+        margin-top: 22px;
+        border-top: 1px solid var(--rule);
+      }
+      .work h3 {
+        margin: 0 0 4px;
+        font-size: 19px;
+        line-height: 1.3;
+        text-wrap: balance;
+      }
+      .work .place {
+        margin: 0 0 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .work p {text-wrap: pretty}
+      .work figure {margin: 0; text-align: center}
+      .work figure a {display: block; cursor: zoom-in}
+      .work figure img {display: block; margin: auto; width: 100%; height: auto}
+      .work figure .vessels {max-width: 195px; border-radius: 4px}
+      .work figcaption {
+        margin: 7px auto 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.4;
+        text-wrap: balance;
+      }
+      .work summary {cursor: pointer; color: var(--link); font-size: 15px; width: fit-content}
+      .work summary:hover {color: var(--link-hover)}
+      .work details p {margin: 8px 0 0; font-size: 15px}
+      .work details a:hover, .work a:hover {text-decoration: underline}
+      .work a:focus-visible, .work summary:focus-visible {outline: 2px solid var(--link); outline-offset: 3px}
+      @media (max-width: 700px) {
+        .work {grid-template-columns: 1fr; gap: 12px}
+        .work figure {order: 1; width: min(100%, 390px); margin: auto}
+        .work summary {padding: 8px 0}
+        .work figure .vessels {max-width: 212px}
+      }
+    </style>
   </head>
   <body>
     <main class="page">
@@ -33,73 +78,93 @@
       </section>
 
       <section aria-labelledby="research-heading">
-        <h2 id="research-heading">Research Philosophy</h2>
+        <h2 id="research-heading">About Me</h2>
         <p>
-          Hi! Welcome to my webpage. I'd like you to come away understanding
-          what I actually do. Click a tab below to choose how much detail
-          you'd like in the explanation of my work.
+          Hi! Welcome to my webpage. Over the last few years, I've been
+          passionate about challenging imaging problems that define how end
+          users adopt the next generation of tools. I've especially enjoyed
+          working closely with clinicians to understand what they need to know,
+          studying how images are formed, and developing models that meet
+          those clinical needs.
         </p>
-        <fieldset class="research-depth">
-          <legend>Choose an explanation</legend>
-          <input type="radio" name="research-depth" id="depth-overview" aria-controls="research-overview" checked>
-          <input type="radio" name="research-depth" id="depth-methods" aria-controls="research-methods">
-          <input type="radio" name="research-depth" id="depth-tomography" aria-controls="research-tomography">
+        <p>
+          I came into imaging rather accidentally, and this passion has led me
+          to some interesting places. Before my PhD, I built image analysis
+          pipelines that turned medical scans into training data for machine
+          learning, helping our models map blood vessels in the brain more
+          accurately from a single CT scan. More recently, during my PhD,
+          I've been working one step earlier in the imaging process. I develop
+          algorithms to solve inverse problems using sensor data once considered
+          &ldquo;too noisy&rdquo; to work with. One example is HERA, which
+          helped us estimate drug concentrations more accurately in simulations.
+          Scroll down for more details or feel free to
+          <a href="mailto:shrikanth_yadav@outlook.com">reach out to me</a>.
+        </p>
 
-          <div class="depth-options">
-            <label for="depth-overview">Level One</label>
-            <label for="depth-methods">Level Two</label>
-            <label for="depth-tomography">Level Three</label>
+        <article class="work">
+          <figure>
+            <a href="dynavessel.png" aria-label="Enlarge the DynaVessel vessel map">
+              <img class="vessels" src="dynavessel.png" width="540" height="540"
+                alt="A three-dimensional view of labeled brain arteries in red and veins in blue.">
+            </a>
+            <figcaption>Arteries (red) and veins (blue) in a DynaVessel training example.</figcaption>
+          </figure>
+          <div>
+            <h3>Telling arteries from veins on a single scan</h3>
+            <p class="place">Brigham and Women's Hospital</p>
+            <p>
+              In a series of CT scans, you can watch contrast dye reach the
+              arteries before the veins. On a single scan, that timing clue
+              is gone. I built the <a href="https://arxiv.org/html/2602.00391v1">DynaVessel</a>
+              pipeline to turn that difference in timing into training labels.
+              With those labels, we trained a model that needs only one scan.
+            </p>
+            <details>
+              <summary>Results and related work</summary>
+              <p>
+                On the TopBrain benchmark, our model achieved mean Dice scores
+                of 0.846 for arteries and 0.957 for veins.
+                <a href="https://papers.miccai.org/miccai-2026/paper/1486_paper.pdf#page=6">MICCAI 2026</a>
+              </p>
+              <p>
+                In our separate aneurysm detection study, the model detected
+                91.3% of aneurysms with an average of 0.53 false alarms per
+                scan on the internal test split of a public dataset.
+                <a href="https://papers.miccai.org/miccai-2024/paper/2366_paper.pdf#page=6">MICCAI 2024</a>
+              </p>
+            </details>
           </div>
+        </article>
 
-          <div class="research-views">
-            <div class="research-view" id="research-overview">
+        <article class="work">
+          <figure>
+            <a href="hera-pet.png" aria-label="Enlarge the paired PET scans">
+              <img src="hera-pet.png" width="896" height="583"
+                alt="Two PET scans of the same patient show uneven tracer uptake in the liver, right kidney and upper lung lobes, 84 days apart.">
+            </a>
+            <figcaption>Two PET scans, 84 days apart. Notice how the bright areas shift inside the right kidney.</figcaption>
+          </figure>
+          <div>
+            <h3>Estimating drug uptake without a clear image</h3>
+            <p class="place">Washington University in St. Louis</p>
+            <p>
+              To estimate the radiation dose to healthy organs during cancer
+              treatment, researchers need to know how much of a radioactive
+              drug reaches each organ. One standard method assumes the drug
+              spreads evenly. We proposed HERA, an algorithm that accounts for
+              this variation and estimates the average concentration in each
+              organ directly from the scanner readings.
+            </p>
+            <details>
+              <summary>Results</summary>
               <p>
-                I am interested in understanding how we can achieve
-                real-world goals using measurements from sensors.
-                The sensor gives us a limited, noisy record of what happened,
-                and an algorithm has to turn that record into an estimate.
-                In the context of medical imaging, I study what we can reliably
-                learn from those measurements and develop methods to extract
-                the information we need.
-                Those answers can also tell us how to design the next
-                generation of imaging systems.
+                In simulations, HERA reduced average estimation error
+                (normalized RMSE) from 6.17% with the standard method to 2.95%,
+                a <strong>52% reduction</strong>.
               </p>
-            </div>
-
-            <div class="research-view" id="research-methods">
-              <p>
-                My work starts with a measurement task and asks what the
-                sensor and the algorithm need to do to accomplish it.
-                I build models of how a physical signal becomes recorded
-                data, then use those models to estimate the quantity we care
-                about. This is an inverse problem. When only a few events
-                are detected, random variation can dominate the observations.
-                I develop statistical estimators for that setting and study
-                how errors in the model affect their results. I want to use
-                that understanding to make informed choices about data
-                collection, algorithm design, and computational cost.
-              </p>
-            </div>
-
-            <div class="research-view" id="research-tomography">
-              <p>
-                As a graduate student, I study inverse problems in
-                tomographic imaging, particularly when the signal-to-noise
-                ratio is too low for reliable conventional reconstruction.
-                In emission tomography, a useful task is estimating tracer
-                uptake in an organ or lesion. I work on estimating that
-                quantity directly from detected photons, using a physical
-                model of the scanner and a statistical model of detection.
-                A central question is how to account for unknown spatial
-                variation in uptake within the region. I also want to
-                explore how graph machine learning can represent relationships
-                between regions to inform estimation. My aim is to develop methods
-                whose behavior can be understood mathematically and tested
-                in controlled experiments.
-              </p>
-            </div>
+            </details>
           </div>
-        </fieldset>
+        </article>
       </section>
 
       <section aria-labelledby="awards-heading">
